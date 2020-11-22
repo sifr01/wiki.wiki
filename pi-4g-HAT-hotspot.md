@@ -116,7 +116,7 @@ Check whether this worked. This command should return: Y
 `sudo qmicli -d /dev/cdc-wdm0 --nas-get-signal-strength`  
 `sudo qmicli -d /dev/cdc-wdm0 --nas-get-home-network`  
   
-**Part 3: Connect to Vodafone**
+**Part 3: Connect to Vodafone**  
 `sudo qmicli -d /dev/cdc-wdm0 --device-open-net="net-raw-ip|net-no-qos-header" --wds-start-network="apn='pp.vodafone.co.uk',ip-type=4" --client-no-release-cid`  
 Issues I had with this step are documented [here](https://www.raspberrypi.org/forums/viewtopic.php?f=36&t=224355&start=75#p1748769) and [here](https://www.raspberrypi.org/forums/viewtopic.php?p=1374909#p1450784).
   
