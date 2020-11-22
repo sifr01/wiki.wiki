@@ -1,6 +1,6 @@
 This was tested on the raspiOS version 2020-08. It is assuming you have a CLI connection to your pi, eg. by ssh (if headless, you will need this: echo hi > /boot/ssh).
 
-First things first change your password to anything but raspberry!  
+First things first, change your password to anything but raspberry!  
 `passwd`  
 
 Update and upgrade your pi:  
