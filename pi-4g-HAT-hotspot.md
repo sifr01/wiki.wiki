@@ -87,7 +87,7 @@ Now you need to setup forwarding of packets between your two interfaces, on my p
 `sudo iptables -A FORWARD -i wlan0 -o wwan0 -j ACCEPT`  
 `sudo iptables -t nat -A POSTROUTING -o wwan0 -j MASQUERADE`  
   
-This will save your iptables rules:
+This will save your iptables rules:  
 `sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"`  
 
 To make sure your iptables rules persists after a reboot, at the end of `/etc/rc.local` but before `exit 0`, add:  
