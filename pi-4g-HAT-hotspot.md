@@ -19,8 +19,7 @@ Check to see if its unblocked now:
 Make sure dhcpcd doesnt try to assign wlan0 an IP. Leave it to dnsmasq and /etc/network/interfaces!  
 `sudo echo 'denyinterfaces wlan0' >> /etc/dhcpcd.conf`  
 
-`sudo nano /etc/network/interfaces`  
-Add this at the end of the file:  
+Add this at the end of `/etc/network/interfaces`  
 `auto lo`  
 `iface lo inet loopback`  
 
@@ -34,8 +33,7 @@ Add this at the end of the file:
   `network 192.168.5.0`  
   `broadcast 192.168.5.255`  
   
-`sudo nano /etc/hostapd/hostapd.conf`  
-write this in the file:  
+Write this in `/etc/hostapd/hostapd.conf`  
     `interface=wlan0`  
     `driver=nl80211`  
     `ssid=pi4gHAT`  
@@ -69,8 +67,7 @@ Did it run into any errors?
 Now for configuring dnsmasq. First, backup the original config file:  
 `sudo mv /etc/dnsmasq.conf /etc/dnsmasq.conf.bak`  
   
-`sudo nano /etc/dnsmasq.conf`  
-Now write this to this file:  
+Now write this to `/etc/dnsmasq.conf`  
     `interface=wlan0`  
     `listen-address=192.168.5.1`  
     `bind-interfaces `  
@@ -90,9 +87,11 @@ Now you need to setup forwarding of packets between your two interfaces, on my p
 `sudo iptables -A FORWARD -i wlan0 -o wwan0 -j ACCEPT`  
 `sudo iptables -t nat -A POSTROUTING -o wwan0 -j MASQUERADE`  
   
-Running these commands will ensure your iptables rules will persist at reboot:  
+This will save your iptables rules:
 `sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"`  
-`sudo nano /etc/rc.local`  
+
+To make sure your iptables rules persists after a reboot, at the end of `/etc/rc.local` but before `exit 0`, add:
+`sudo iptables-restore < /etc/iptables/rules.v4`
   
 Now test it out by rebooting:  
 `sudo reboot`  
