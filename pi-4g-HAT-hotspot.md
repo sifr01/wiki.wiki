@@ -36,7 +36,7 @@ Check to see if its unblocked now:
 write this in the file:  
     `interface=wlan0`  
     `driver=nl80211`  
-    `ssid=NETWORK`  
+    `ssid=pi4gHAT`  
     `hw_mode=g`  
     `channel=6`  
     `ieee80211n=1`  
