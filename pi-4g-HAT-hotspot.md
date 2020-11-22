@@ -100,7 +100,7 @@ Check whether your iptables rules persisted despite the reboot:
 `sudo iptables -L -v -t nat`  
   
 Now youre ready to connect your 4g pi HAT to your cell tower. I found embeddedpi.com very helpful for their documentation for this section - see [here](https://embeddedpi.com/documentation/3g-4g-modems/raspberry-pi-sierra-wireless-mc7304-modem-qmi-interface-setup) and [here](https://embeddedpi.com/documentation/3g-4g-modems/raspberry-pi-sierra-wireless-mc7455-modem-raw-ip-qmi-interface-setup).  
-**Part 1: Set your interface to use raw-ip protocol**  
+**Part 1: Set kernel driver into raw-ip mode**  
 `sudo ip link set dev wwan0 down`  
 `sudo echo 'Y' | sudo tee /sys/class/net/wwan0/qmi/raw_ip`  
 `sudo ip link set dev wwan0 up`  
