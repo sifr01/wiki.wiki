@@ -3,7 +3,9 @@ https://www.raspberrypi.org/forums/viewtopic.php?p=1374909#p1450784
 forwarding/bridging data from one interface to another:
 https://snikt.net/blog/2019/06/22/building-an-lte-access-point-with-a-raspberry-pi/
 
-==============================================================
+
+***
+
 `passwd`
 `sudo apt update`
 `sudo apt upgrade`
@@ -11,7 +13,8 @@ https://snikt.net/blog/2019/06/22/building-an-lte-access-point-with-a-raspberry-
 
 `sudo echo 'denyinterfaces wlan0' >> /etc/dhcpcd.conf`
 
-`sudo nano /etc/network/interfaces    #add this at the end:`
+`sudo nano /etc/network/interfaces`
+add this at the end of the file:
     `auto lo
     iface lo inet loopback
 
@@ -26,10 +29,13 @@ https://snikt.net/blog/2019/06/22/building-an-lte-access-point-with-a-raspberry-
         broadcast 192.168.5.255`
 
 `sudo rfkill list`
+is wlan currently blocked? if so, unblock it by running:
 `sudo rfkill unblock wlan`
+check to see if its unblocked now:
 `sudo rfkill list`
 
-`sudo nano /etc/hostapd/hostapd.conf    #write this:`
+`sudo nano /etc/hostapd/hostapd.conf`
+write this in the file:
     `interface=wlan0
     driver=nl80211
     ssid=NETWORK
@@ -46,15 +52,23 @@ https://snikt.net/blog/2019/06/22/building-an-lte-access-point-with-a-raspberry-
     wpa_passphrase=abetterpasswordthanthis
     rsn_pairwise=CCMP`
 
+make sure hostapd reads the hostapd.conf you specified:
 `sudo echo 'DAEMON_CONF="/etc/hostapd/hostapd.conf"' >> /etc/default/hostapd`
 
-`sudo systemctl status hostapd` \n
-`sudo systemctl unmask hostapd` \n
-`sudo systemctl status hostapd` \n
-`sudo systemctl start hostapd` \n
+`sudo systemctl status hostapd`
+is hostapd masked? if so, run this to unmask it:
+`sudo systemctl unmask hostapd`
+check to see if it is still masked:
+`sudo systemctl status hostapd`
+`sudo systemctl start hostapd`
+did it run with any errors?
+`sudo systemctl status hostapd`
 
+Now for configuring dnsmasq. First, backup the original config file:
 `sudo mv /etc/dnsmasq.conf /etc/dnsmasq.conf.bak`
-`sudo nano /etc/dnsmasq.conf    #write this:`
+
+`sudo nano /etc/dnsmasq.conf`
+Now write this to this file:
     `interface=wlan0 
     listen-address=192.168.5.1
     bind-interfaces 
@@ -63,30 +77,38 @@ https://snikt.net/blog/2019/06/22/building-an-lte-access-point-with-a-raspberry-
     bogus-priv
     dhcp-range=192.168.5.100,192.168.5.200,24h`
 
+Reboot the system to apply any and all changes and then you should be able to connect through the hotspot:
 `sudo reboot`
 
+Enable port forwarding:
 `sudo echo 'net.ipv4.ip_forward=1' >> /etc/sysctl.conf`
 
-`sudo ifconfig `
-
+Now you need to setup forwarding of packets between your two interfaces, on my pi I have wwan0 and wlan0:
 `sudo iptables -A FORWARD -i wwan0 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT`
 `sudo iptables -A FORWARD -i wlan0 -o wwan0 -j ACCEPT`
 `sudo iptables -t nat -A POSTROUTING -o wwan0 -j MASQUERADE`
 
+Running these commands will ensure your iptables rules will persist at reboot:
 `sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"`
 `sudo nano /etc/rc.local`
+
+Now test it out by rebooting:
 `sudo reboot`
 
+Check whether your iptables rules persisted despite the reboot:
 `sudo iptables -L -v`
 `sudo iptables -L -v -t nat`
 
-#set wwan0 to raw-ip:
+Now youre ready to connect your 4g pi HAT to your cell tower. 
+Part 1: Set your interface to use raw-ip protocol
 `sudo ip link set dev wwan0 down`
 `sudo echo 'Y' | sudo tee /sys/class/net/wwan0/qmi/raw_ip`
 `sudo ip link set dev wwan0 up`
+
+Check whether this worked. This command should return: Y
 `cat /sys/class/net/wwan0/qmi/raw_ip`
 
-#prepare qmi
+Part 2: Prepare qmi
 `sudo qmicli -d /dev/cdc-wdm0 --dms-get-operating-mode`
 `sudo qmicli -d /dev/cdc-wdm0 --dms-set-operating-mode='online'`
 `sudo qmicli -d /dev/cdc-wdm0 --dms-get-operating-mode`
@@ -94,11 +116,13 @@ https://snikt.net/blog/2019/06/22/building-an-lte-access-point-with-a-raspberry-
 `sudo qmicli -d /dev/cdc-wdm0 --nas-get-signal-strength`
 `sudo qmicli -d /dev/cdc-wdm0 --nas-get-home-network`
 
-#connect to Vodafone
+Part 3: Connect to Vodafone
 `sudo qmicli -d /dev/cdc-wdm0 --device-open-net="net-raw-ip|net-no-qos-header" --wds-start-network="apn='pp.vodafone.co.uk',ip-type=4" --client-no-release-cid`
+
+Part 4: ask the vodafone DHCP server for an IP
 `sudo udhcpc -i wwan0`
 
+Check whether your pi has an internet connection
 `ping 1.1.1.1`
-`sudo ifconfig `
 
-
+If you got this far, congrats!
