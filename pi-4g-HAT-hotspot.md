@@ -9,6 +9,8 @@ Update and upgrade your pi:
 Install the necessary software:  
 `sudo apt install hostapd dnsmasq libqmi-utils udhcpc`  
   
+***
+  
 Is wlan currently blocked?  
 `sudo rfkill list`  
 If so, unblock it by running:  
@@ -79,6 +81,8 @@ Now write this to `/etc/dnsmasq.conf`
 Reboot the system to apply any and all changes and then you should be able to connect through the hotspot:  
 `sudo reboot`  
 
+***
+
 Enable port forwarding:  
 `sudo echo 'net.ipv4.ip_forward=1' >> /etc/sysctl.conf`  
 
@@ -100,7 +104,10 @@ Check whether your iptables rules persisted despite the reboot:
 `sudo iptables -L -v`  
 `sudo iptables -L -v -t nat`  
   
+***
+
 Now youre ready to connect your 4g pi HAT to your cell tower. I found embeddedpi.com very helpful for their documentation for this section - see [here](https://embeddedpi.com/documentation/3g-4g-modems/raspberry-pi-sierra-wireless-mc7304-modem-qmi-interface-setup) and [here](https://embeddedpi.com/documentation/3g-4g-modems/raspberry-pi-sierra-wireless-mc7455-modem-raw-ip-qmi-interface-setup).  
+  
 **Part 1: Set kernel driver into raw-ip mode**  
 Modem wwan interfaces need to be brought down in order to do this:  
 `sudo ip link set dev wwan0 down`  
