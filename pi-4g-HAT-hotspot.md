@@ -7,7 +7,14 @@ Update and upgrade your pi:
 Install the necessary software:  
 `sudo apt install hostapd dnsmasq libqmi-utils udhcpc`  
   
-Make sure dhcpcd doesnt try to assign wlan0 an IP. Leave it to dnsmasq!  
+Is wlan currently blocked?  
+`sudo rfkill list`  
+If so, unblock it by running:  
+`sudo rfkill unblock wlan`  
+Check to see if its unblocked now:  
+`sudo rfkill list`  
+  
+Make sure dhcpcd doesnt try to assign wlan0 an IP. Leave it to dnsmasq and /etc/network/interfaces!  
 `sudo echo 'denyinterfaces wlan0' >> /etc/dhcpcd.conf`  
 
 `sudo nano /etc/network/interfaces`  
@@ -24,13 +31,6 @@ Add this at the end of the file:
   `netmask 255.255.255.0`  
   `network 192.168.5.0`  
   `broadcast 192.168.5.255`  
-
-Is wlan currently blocked?  
-`sudo rfkill list`  
-If so, unblock it by running:  
-`sudo rfkill unblock wlan`  
-Check to see if its unblocked now:  
-`sudo rfkill list`  
   
 `sudo nano /etc/hostapd/hostapd.conf`  
 write this in the file:  
