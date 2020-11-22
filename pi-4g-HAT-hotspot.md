@@ -48,10 +48,10 @@ https://snikt.net/blog/2019/06/22/building-an-lte-access-point-with-a-raspberry-
 
 `sudo echo 'DAEMON_CONF="/etc/hostapd/hostapd.conf"' >> /etc/default/hostapd`
 
-`sudo systemctl status hostapd`
-`sudo systemctl unmask hostapd`
-`sudo systemctl status hostapd`
-`sudo systemctl start hostapd`
+`sudo systemctl status hostapd` \n
+`sudo systemctl unmask hostapd` \n
+`sudo systemctl status hostapd` \n
+`sudo systemctl start hostapd` \n
 
 `sudo mv /etc/dnsmasq.conf /etc/dnsmasq.conf.bak`
 `sudo nano /etc/dnsmasq.conf    #write this:`
