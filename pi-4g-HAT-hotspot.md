@@ -90,7 +90,7 @@ Now you need to setup forwarding of packets between your two interfaces, on my p
 This will save your iptables rules:
 `sudo sh -c "iptables-save > /etc/iptables.ipv4.nat"`  
 
-To make sure your iptables rules persists after a reboot, at the end of `/etc/rc.local` but before `exit 0`, add:
+To make sure your iptables rules persists after a reboot, at the end of `/etc/rc.local` but before `exit 0`, add:  
 `sudo iptables-restore < /etc/iptables/rules.v4`
   
 Now test it out by rebooting:  
