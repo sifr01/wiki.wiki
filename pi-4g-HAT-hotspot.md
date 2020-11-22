@@ -99,7 +99,7 @@ Check whether your iptables rules persisted despite the reboot:
 `sudo iptables -L -v`  
 `sudo iptables -L -v -t nat`  
   
-Now youre ready to connect your 4g pi HAT to your cell tower  
+Now youre ready to connect your 4g pi HAT to your cell tower. I found embeddedpi.com very helpful for their documentation for this section - see [here](https://embeddedpi.com/documentation/3g-4g-modems/raspberry-pi-sierra-wireless-mc7304-modem-qmi-interface-setup) and [here](https://embeddedpi.com/documentation/3g-4g-modems/raspberry-pi-sierra-wireless-mc7455-modem-raw-ip-qmi-interface-setup).  
 **Part 1: Set your interface to use raw-ip protocol**  
 `sudo ip link set dev wwan0 down`  
 `sudo echo 'Y' | sudo tee /sys/class/net/wwan0/qmi/raw_ip`  
@@ -116,8 +116,9 @@ Check whether this worked. This command should return: Y
 `sudo qmicli -d /dev/cdc-wdm0 --nas-get-signal-strength`  
 `sudo qmicli -d /dev/cdc-wdm0 --nas-get-home-network`  
   
-**Part 3: Connect to Vodafone**  
+**Part 3: Connect to Vodafone**
 `sudo qmicli -d /dev/cdc-wdm0 --device-open-net="net-raw-ip|net-no-qos-header" --wds-start-network="apn='pp.vodafone.co.uk',ip-type=4" --client-no-release-cid`  
+Issues I had with this step are documented [here](https://www.raspberrypi.org/forums/viewtopic.php?f=36&t=224355&start=75#p1748769) and [here](https://www.raspberrypi.org/forums/viewtopic.php?p=1374909#p1450784).
   
 **Part 4: ask the vodafone DHCP server for an IP**  
 `sudo udhcpc -i wwan0`  
@@ -128,8 +129,8 @@ Check whether your pi has an internet connection
 If you got this far, congrats!
 
 ***
-References:
-https://www.raspberrypi.org/forums/viewtopic.php?p=1374909#p1450784
+
+
 
 forwarding/bridging data from one interface to another:
 https://snikt.net/blog/2019/06/22/building-an-lte-access-point-with-a-raspberry-pi/
