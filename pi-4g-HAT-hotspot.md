@@ -127,10 +127,3 @@ Check whether your pi has an internet connection
 `ping 1.1.1.1`  
   
 If you got this far, congrats!
-
-***
-
-
-
-forwarding/bridging data from one interface to another:
-https://snikt.net/blog/2019/06/22/building-an-lte-access-point-with-a-raspberry-pi/
