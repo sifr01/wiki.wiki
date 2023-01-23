@@ -8,16 +8,16 @@ _Basically you have to edit the sqlite database file found on the Kobo._
 `sqlite3`
 
 # Instructions:
-Set your command line working directory as the root directory on the Kobo
-Backup your sqlite database file first before working on it:
+- Set your command line working directory as the root directory on the Kobo.
+- Backup your sqlite database file first before working on it:
 
 `$ cp KoboReader.sqlite KoboReader.sqlite.orig`
 
 
-Start sqlite3 
+- Start sqlite3 
 `$ sqlite3 ./KoboReader.sqlite`
 
-and then run the following commands inside sqlite3:
+- Run the following commands inside sqlite3:
 ```
 > .open KoboReader.sqlite
 > .mode line
