@@ -5,32 +5,34 @@ _The instructions below are just what worked for me on my Kobo Libra 2 (software
 _Basically you have to edit the sqlite database file found on the Kobo._
 
 # Dependencies:
-sqlite3
+`sqlite3`
 
 # Instructions:
 Set your command line working directory as the root directory on the Kobo
 Backup your sqlite database file first before working on it:
 
-`cp KoboReader.sqlite KoboReader.sqlite.orig`
+`$ cp KoboReader.sqlite KoboReader.sqlite.orig`
 
 
-Start sqlite3 and run the following commands inside sqlite3:
+Start sqlite3 
+`$ sqlite3 ./KoboReader.sqlite`
+
+and then run the following commands inside sqlite3:
 ```
-sqlite3 ./KoboReader.sqlite
 > .open KoboReader.sqlite
 > .mode line
 > select * from user;
-> UPDATE "user" SET UserID ='';
-> UPDATE "user" SET UserKey ='';
-> UPDATE "user" SET UserDisplayName ='';
-> UPDATE "user" SET UserEmail ='';
-> UPDATE "user" SET ___DeviceID ='';
-> UPDATE "user" SET HasMadePurchase ='';
-> UPDATE "user" SET IsOneStoreAccount ='';
-> UPDATE "user" SET RefreshToken ='';
-> UPDATE "user" SET AuthToken ='';
-> UPDATE "user" SET SyncContinuationToken ='';
-> UPDATE "user" SET LibrarySyncType =' ';
+UPDATE "user" SET UserID ='';
+UPDATE "user" SET UserKey ='';
+UPDATE "user" SET UserDisplayName ='';
+UPDATE "user" SET UserEmail ='';
+UPDATE "user" SET ___DeviceID ='';
+UPDATE "user" SET HasMadePurchase ='';
+UPDATE "user" SET IsOneStoreAccount ='';
+UPDATE "user" SET RefreshToken ='';
+UPDATE "user" SET AuthToken ='';
+UPDATE "user" SET SyncContinuationToken ='';
+UPDATE "user" SET LibrarySyncType =' ';
 ```
 
 # Note:
