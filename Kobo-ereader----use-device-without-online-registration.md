@@ -14,7 +14,8 @@ _Basically you have to edit the sqlite database file found on the Kobo._
 `$ cp KoboReader.sqlite KoboReader.sqlite.orig`
 
 
-- Start sqlite3 
+- Start sqlite3
+
 `$ sqlite3 ./KoboReader.sqlite`
 
 - Run the following commands inside sqlite3:
