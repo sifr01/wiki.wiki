@@ -18,6 +18,7 @@ _Basically you have to edit the sqlite database file found on the Kobo._
 
 `$ sqlite3 ./KoboReader.sqlite`
 
+### Method 1:
 - Run the following commands inside sqlite3:
 ```
 > .open KoboReader.sqlite
@@ -34,6 +35,12 @@ UPDATE "user" SET RefreshToken ='';
 UPDATE "user" SET AuthToken ='';
 UPDATE "user" SET SyncContinuationToken ='';
 UPDATE "user" SET LibrarySyncType =' ';
+```
+
+### Method 2:
+```
+> INSERT INTO user(UserID,UserKey) VALUES('1','');
+> .quit
 ```
 
 # Note:
