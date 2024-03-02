@@ -38,6 +38,7 @@ UPDATE "user" SET LibrarySyncType =' ';
 ```
 
 ### Method 2:
+- Run the following commands inside sqlite3:
 ```
 > INSERT INTO user(UserID,UserKey) VALUES('1','');
 > .quit
